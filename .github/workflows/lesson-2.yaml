@@ -19,3 +19,17 @@ jobs:
         run: zip -r deploy.zip . -x '*.git*'
       - name: '**PLACEHOLDER** Deploy to Elastic Beanstalk'
         run: echo Placeholder for Deployment
+
+  unit_test:
+    runs-on: ubuntu-latest
+    steps:
+          - uses: actions/setup-python@v7
+        with:
+          python-version: '3.10'
+
+
+                - name: Run unit tests
+        run: |
+          coverage run -m --source=./hangry_api pytest
+          coverage report
+        working-directory: backend
