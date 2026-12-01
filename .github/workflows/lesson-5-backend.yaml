@@ -5,19 +5,19 @@ on:
     branches:
       - lesson-5
 jobs:
-  unit_test:
+  security_test:
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: backend
+    name: Run pycharm security test
     steps:
       - uses: actions/checkout@v7.0.1
-      - name: Set up Python 3.10
-        uses: actions/setup-python@v7
-        with:
-          python-version: '3.10'
-      - name: Install dependencies
-        run: |
+      - name: Run pycharm security test
+        uses: tonybaloney/pycharm-security@1.25.1
+  unit_test:
+    needs: [security_test]
+    runs-on: ubuntu-latest
           python -m pip install --upgrade pip
           pip install pytest django_mock_queries six coverage
       - name: Unit Tests
